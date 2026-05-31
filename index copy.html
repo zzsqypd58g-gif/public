@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Graha Medika - Antrean Pasien</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <h1><i class="fas fa-clinic-medical"></i> Klinik Kesehatan Graha Medika</h1>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <span class="stat-label">Total Antrean</span>
+                    <span id="totalAntrean" class="stat-value">0</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Sedang Diperiksa</span>
+                    <span id="totalProses" class="stat-value">0</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="form-section">
+            <h2>Pendaftaran Pasien Baru</h2>
+            <form id="patientForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nama_pasien">Nama Lengkap Pasien:</label>
+                        <input type="text" id="nama_pasien" required placeholder="Contoh: Budi Santoso">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="nik">NIK:</label>
+                        <input type="text" id="nik" required placeholder="16 Digit NIK">
+                    </div>
+                    <div class="form-group">
+                        <label for="tanggal_lahir">Tanggal Lahir:</label>
+                        <input type="date" id="tanggal_lahir" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jenis_kelamin">Jenis Kelamin:</label>
+                        <select id="jenis_kelamin" required>
+                            <option value="">Pilih Jenis Kelamin</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="alamat">Alamat:</label>
+                        <input type="text" id="alamat" placeholder="Contoh: Jl. Merdeka No. 123, Jakarta">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" placeholder="Contoh: putratera19@gmail.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="keluhan">Keluhan Utama:</label>
+                        <input type="text" id="keluhan" placeholder="Contoh: Demam, Sakit Gigi">
+                    </div>
+                    <div class="form-group">
+                        <label for="dokter">Dokter Tujuan:</label>
+                        <select id="dokter" required>
+                            <option value="">Pilih Dokter</option>
+                            <option value="dr. Andi Pratama">dr. Andi Pratama</option>
+                            <option value="drg. Siti Aminah">drg. Siti Aminah</option>
+                            <option value="dr. Sarah Wijaya, Sp.A">dr. Sarah Wijaya, Sp.A</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="poli">Poli / Spesialisasi:</label>
+                        <select id="poli" required>
+                            <option value="Umum">Poli Umum</option>
+                            <option value="Gigi">Poli Gigi</option>
+                            <option value="Anak">Poli Anak (Pediatrik)</option>
+                            <option value="KIA">KIA / Kebidanan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="no_hp">Nomor HP:</label>
+                        <input type="text" id="no_hp" placeholder="Contoh: 08123456789">
+                    </div>
+                </div>
+                <button type="submit">Daftarkan Pasien</button>
+            </form>
+        </div>
+
+        <div class="list-section">
+            <h2>Daftar Antrean Hari Ini</h2>
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Cari Nama Pasien atau NIK...">
+            </div>
+            
+            <div class="table-responsive">
+                <table id="patientList">
+                    <thead>
+                        <tr>
+                            <th>No. Antrean</th>
+                            <th>Nama Pasien</th>
+                            <th>Dokter</th>
+                            <th>Poli</th>
+                            <th>Status</th>
+                            <th>Jam Daftar</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data antrean akan muncul di sini -->
+                    </tbody>
+                </table>
+            </div>
+            <p id="noBooksMessage">Belum ada pasien yang terdaftar.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
